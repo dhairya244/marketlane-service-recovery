@@ -1,0 +1,12 @@
+feature,family,lookback,availability_timestamp,definition
+orders_last_6m,purchase,6 months,orders.status_updated_at,DELIVERED orders confirmed before cutoff
+sales_last_6m,purchase,6 months,orders.status_updated_at,"sum of order_value_inr, shipping excluded"
+avg_order_value_6m,purchase,6 months,orders.status_updated_at,"sales_last_6m / orders_last_6m, 0 if none"
+days_since_last_purchase,purchase,all history,orders.status_updated_at,capped at 9999 if no purchase yet
+never_purchased_flag,purchase,all history,orders.status_updated_at,1 if no confirmed order exists
+late_last_3m,fulfilment,3 months,deliveries.delivered_at,deliveries with days_late > 0
+tickets_last_3m,support,3 months,support_tickets.opened_at,tickets opened in window
+open_ticket_flag,support,all history,support_tickets.opened_at/resolved_at,unresolved at the cutoff instant
+sessions_last_month,engagement,1 month,app_sessions.started_at,deduplicated session count
+add_to_cart_last_month,engagement,1 month,app_sessions.started_at,sum of add_to_cart_events
+outreach_last_6m,outreach,6 months,service_outreach.contacted_at,"association only, not causal"
